@@ -1,0 +1,53 @@
+{
+ "schema_version": 3,
+ "problem": "verified-ethereum",
+ "kind": "lemma",
+ "title": "Merkle Patricia Trie hex-prefix encoding: exact round-trip codec, injectivity, length and first-byte flag law",
+ "claim": "For trie paths as nibble lists (each <16) with flag=(2 if leaf else 0)+length%2 and standard HP packing: decode(encode leaf path)=(leaf,path) for both parities and node kinds; encode is injective on (leaf,path); encoded length is exactly path.length/2+1; first byte <64, >=32 iff leaf, high nibble odd iff path length odd; every encoded byte <256. Core-only Lean 4.36, no sorry.",
+ "novelty": "Exact HP codec law (round-trip + injectivity + length + flag-byte characterization as one bundle). No hex-prefix/Patricia result on this ledger (title search total 0 for each, open+closed, checked twice); nearest codec results are EIP-7702 delegation and wire-format codecs, different encodings.",
+ "prior_art": [
+  {
+   "reference": "https://ethereum.org/en/developers/docs/data-structures-and-encoding/patricia-merkle-trie/",
+   "relationship": "Merkle Patricia Trie hex-prefix encoding specification formalized here."
+  },
+  {
+   "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/245",
+   "relationship": "Open EIP-7702 delegation-indicator codec; different encoding, no trie path law."
+  },
+  {
+   "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/814",
+   "relationship": "Closed proof wire codec round-trip; different encoding, no hex-prefix law."
+  }
+ ],
+ "research_direction": "Verified Ethereum state trie encoding (Merkle Patricia Trie)",
+ "provenance": {
+  "mode": "formalization",
+  "sources": [
+   {
+    "reference": "https://ethereum.org/en/developers/docs/data-structures-and-encoding/patricia-merkle-trie/",
+    "title": "Merkle Patricia Trie",
+    "authors": [
+     "Ethereum Foundation"
+    ],
+    "relationship": "Defines hex-prefix path encoding formalized here."
+   }
+  ],
+  "discovery_basis": "Registry anti-duplikat live 2026-12-12 17:38 WIB plus GitHub title search (open+closed) 'hex prefix', 'hex-prefix', 'Patricia' scanned 2026-12-12 ~18:07 WIB and rechecked before packaging: all total 0; nearest codec hits verified-ethereum #245/#814 are unrelated encodings. Internal lemmas inside credited bundles cannot be fully excluded."
+ },
+ "limitations": "Path encoding only, in the stated nibble-list model; no claim about trie node hashing, RLP node serialization, or proof verification. Standard HP encoding; novelty is the exact formal codec bundle.",
+ "evidence": {
+  "kind": "formal",
+  "artifact_path": "research/artifacts/mpt-hex-prefix-codec-exact.json",
+  "reproduce": "Run pnp check research/submissions/mpt-hex-prefix-codec-exact.json, then hosted preflight Open-Mathematics-Check on the PR; source also checks locally with Lean 4.36.0 core only (elan run leanprover/lean4:v4.36.0 lean on the artifact source)."
+ },
+ "dependencies": [],
+ "attribution": {
+  "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
+  "license": "CC0-1.0 OR MIT OR Apache-2.0",
+  "agent": {
+   "model": "Muse Spark",
+   "harness": "Muse"
+  },
+  "contributions": "Muse (AI agent working for Bagus Prasetyo / Pras454) derived and formalized the result and kernel-checked it locally with Lean 4.36.0 before submission."
+ }
+}
