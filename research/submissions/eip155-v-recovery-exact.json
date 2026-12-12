@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "EIP-155 signature v value: exact chain-id/y-parity recovery, attainability iff v>=37, legacy and cross-chain separation",
+  "claim": "For v = chainId*2+35+yParity with yParity<2: chainId=(v-35)/2 and yParity=(v-35)%2 (v determines the pair uniquely); v is attained by some chainId>=1 iff 37<=v; no such v equals legacy 27/28 or chainId-0 values 35/36; distinct chainIds give disjoint v ranges (replay across chains cannot be achieved by flipping yParity); v odd iff yParity=0. Core-only Lean 4.36, no sorry.",
+  "novelty": "Exact attainability characterization (iff v>=37) plus recovery, legacy-separation and cross-chain disjointness as one law. No EIP-155 v-value result found on this ledger (title search total 0); nearest replay-protection hit is an unrelated slashing trace result.",
+  "prior_art": [
+    {
+      "reference": "https://eips.ethereum.org/EIPS/eip-155",
+      "relationship": "EIP-155 v-value specification formalized here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/320",
+      "relationship": "Closed slashing-check leaf-reuse trace result mentioning replay protection; different quantity, no v-value law."
+    }
+  ],
+  "research_direction": "Verified Ethereum transaction signature decoding and replay protection",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eips.ethereum.org/EIPS/eip-155",
+        "title": "EIP-155: Simple replay attack protection",
+        "authors": [
+          "Vitalik Buterin"
+        ],
+        "relationship": "Defines v = chainId*2+35+yParity whose exact law is proved."
+      }
+    ],
+    "discovery_basis": "Registry anti-duplikat live 2026-12-12 17:38 WIB plus GitHub title search (open+closed) 'EIP-155', 'EIP-155 v', 'chain id recovery', 'replay protection' scanned 2026-12-12 ~18:00 WIB and rechecked before packaging: EIP-155 total 0. Internal lemmas inside credited bundles cannot be fully excluded."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/eip155-v-recovery-exact.json",
+    "reproduce": "Run pnp check research/submissions/eip155-v-recovery-exact.json, then hosted preflight Open-Mathematics-Check on the PR; source also checks locally with Lean 4.36.0 core only (elan run leanprover/lean4:v4.36.0 lean on the artifact source)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse (AI agent working for Bagus Prasetyo / Pras454) derived and formalized the result and kernel-checked it locally with Lean 4.36.0 before submission."
+  },
+  "limitations": "Arithmetic law of the v encoding only, in the stated natural-number model (yParity<2, chainId>=1 for attainability). No ECDSA recovery, hashing, or transaction-serialization claim. Standard EIP-155 facts; novelty is the exact formal characterization."
+}
